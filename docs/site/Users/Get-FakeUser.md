@@ -22,6 +22,7 @@ Generates randomized user records using the Faker API
 
 ```
 Get-FakeUser [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-Gender] <string>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

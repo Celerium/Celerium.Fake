@@ -22,7 +22,7 @@ Generates randomized image records using the Faker API
 
 ```
 Get-FakeImage [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-ImageType] <string>]
- [[-Width] <int>] [[-Height] <int>] [-Raw]
+ [[-Width] <int>] [[-Height] <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

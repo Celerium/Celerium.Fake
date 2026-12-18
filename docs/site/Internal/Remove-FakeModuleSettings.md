@@ -22,6 +22,7 @@ Removes the stored Celerium.Fake configuration folder
 
 ```
 Remove-FakeModuleSettings [[-FakeConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Generates randomized geographical place records using the Faker API
 ### __AllParameterSets
 
 ```
-Get-FakePlace [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw]
+Get-FakePlace [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

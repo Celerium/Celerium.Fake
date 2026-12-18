@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+<helpItems xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" schema="maml" xmlns="http://msh">
   <command:command>
     <command:details>
       <command:name>Add-FakeBaseURI</command:name>
@@ -20,7 +20,7 @@ Only the scheme, host, &amp; path of the URL are kept, a trailing slash is remov
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Add-FakeBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BaseURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -31,7 +31,7 @@ Only the scheme, host, &amp; path of the URL are kept, a trailing slash is remov
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>BaseURI</maml:name>
         <maml:description>
           <maml:para>Sets the base URI for the Faker API connection</maml:para>
@@ -129,7 +129,7 @@ Conversion rules:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>ConvertTo-FakeQueryString</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
@@ -140,7 +140,7 @@ Conversion rules:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Dictionary of query string parameters</maml:para>
@@ -231,7 +231,7 @@ The Faker API does not use authentication, no API key or other secret is stored<
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Export-FakeModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
           <maml:name>FakeConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -239,7 +239,7 @@ The Faker API does not use authentication, no API key or other secret is stored<
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
           <maml:name>FakeConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -250,7 +250,7 @@ The Faker API does not use authentication, no API key or other secret is stored<
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
         <maml:name>FakeConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
@@ -262,7 +262,7 @@ The Faker API does not use authentication, no API key or other secret is stored<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
         <maml:name>FakeConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the Celerium.Fake configuration file</maml:para>
@@ -344,7 +344,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeAddress</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -352,7 +352,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -360,7 +360,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -368,7 +368,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>CountryCode</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -376,7 +376,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -386,7 +386,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>CountryCode</maml:name>
         <maml:description>
           <maml:para>Forces the country of the generated addresses</maml:para>
@@ -397,7 +397,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the address records, such as en_US or fr_FR</maml:para>
@@ -409,7 +409,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of address records to generate</maml:para>
@@ -420,7 +420,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -430,7 +430,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -591,7 +591,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeBook</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -599,7 +599,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -607,7 +607,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -615,7 +615,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -625,7 +625,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the book records, such as en_US or fr_FR</maml:para>
@@ -637,7 +637,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of book records to generate</maml:para>
@@ -648,7 +648,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -658,7 +658,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -748,7 +748,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeCompany</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -756,7 +756,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -764,7 +764,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -772,7 +772,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -782,7 +782,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the company records, such as en_US or fr_FR</maml:para>
@@ -794,7 +794,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of company records to generate</maml:para>
@@ -805,7 +805,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -815,7 +815,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -908,7 +908,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeCreditCard</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -916,7 +916,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -924,7 +924,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -932,7 +932,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -942,7 +942,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the credit card records, such as en_US or fr_FR</maml:para>
@@ -954,7 +954,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of credit card records to generate</maml:para>
@@ -965,7 +965,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -975,7 +975,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -1079,7 +1079,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeCustomData</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Field</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
@@ -1087,7 +1087,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Collections.IDictionary</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1095,7 +1095,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1103,7 +1103,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1111,7 +1111,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -1121,7 +1121,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Field</maml:name>
         <maml:description>
           <maml:para>A dictionary of field names &amp; Faker API field types</maml:para>
@@ -1133,7 +1133,7 @@ to keep the order of the fields in the generated records</maml:para>
           <maml:name>System.Collections.IDictionary</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the records, such as en_US or fr_FR</maml:para>
@@ -1145,7 +1145,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of records to generate</maml:para>
@@ -1156,7 +1156,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -1166,7 +1166,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -1272,7 +1272,7 @@ The Faker API can support field types that are not listed</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeCustomFieldType</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Name</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1283,7 +1283,7 @@ The Faker API can support field types that are not listed</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>Filters the field types by name or alias, wildcards are supported</maml:para>
@@ -1373,7 +1373,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeImage</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1381,7 +1381,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1389,7 +1389,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1397,7 +1397,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>ImageType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1405,7 +1405,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>Width</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1413,7 +1413,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>Height</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1421,7 +1421,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -1431,7 +1431,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>Height</maml:name>
         <maml:description>
           <maml:para>The height of the image in pixels</maml:para>
@@ -1442,7 +1442,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>ImageType</maml:name>
         <maml:description>
           <maml:para>The type of image, sent as the _type parameter</maml:para>
@@ -1454,7 +1454,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the image records, such as en_US or fr_FR</maml:para>
@@ -1466,7 +1466,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of image records to generate</maml:para>
@@ -1477,7 +1477,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -1487,7 +1487,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -1498,7 +1498,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>Width</maml:name>
         <maml:description>
           <maml:para>The width of the image in pixels</maml:para>
@@ -1600,7 +1600,7 @@ The Faker API can support locales that are not listed &amp; ignores an unknown l
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeLocale</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Name</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1611,7 +1611,7 @@ The Faker API can support locales that are not listed &amp; ignores an unknown l
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>Filters the locales by name, wildcards are supported</maml:para>
@@ -1698,7 +1698,7 @@ By default the configuration file is stored in the following location:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
           <maml:name>FakeConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1706,7 +1706,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
           <maml:name>FakeConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1714,7 +1714,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>OpenConfigFile</maml:name>
           <maml:description />
           <dev:type>
@@ -1724,7 +1724,7 @@ By default the configuration file is stored in the following location:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
         <maml:name>FakeConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
@@ -1736,7 +1736,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
         <maml:name>FakeConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location of the Celerium.Fake configuration file</maml:para>
@@ -1748,7 +1748,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="OpenConfFile">
         <maml:name>OpenConfigFile</maml:name>
         <maml:description>
           <maml:para>Opens the Celerium.Fake configuration file</maml:para>
@@ -1830,7 +1830,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakePerson</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1838,7 +1838,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1846,7 +1846,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1854,7 +1854,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Gender</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1862,7 +1862,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>BirthdayStart</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
@@ -1870,7 +1870,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.DateTime</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>BirthdayEnd</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
@@ -1878,7 +1878,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.DateTime</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -1888,7 +1888,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>BirthdayEnd</maml:name>
         <maml:description>
           <maml:para>The latest birthday of the generated persons, only the date is sent (yyyy-MM-dd)</maml:para>
@@ -1900,7 +1900,7 @@ BirthdayEnd cannot be earlier than BirthdayStart</maml:para>
           <maml:name>System.DateTime</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>BirthdayStart</maml:name>
         <maml:description>
           <maml:para>The earliest birthday of the generated persons, only the date is sent (yyyy-MM-dd)</maml:para>
@@ -1911,7 +1911,7 @@ BirthdayEnd cannot be earlier than BirthdayStart</maml:para>
           <maml:name>System.DateTime</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Gender</maml:name>
         <maml:description>
           <maml:para>The gender of the generated persons</maml:para>
@@ -1923,7 +1923,7 @@ BirthdayEnd cannot be earlier than BirthdayStart</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the person records, such as en_US or fr_FR</maml:para>
@@ -1935,7 +1935,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of person records to generate</maml:para>
@@ -1946,7 +1946,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -1956,7 +1956,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -2057,7 +2057,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakePlace</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2065,7 +2065,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2073,7 +2073,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2081,7 +2081,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -2091,7 +2091,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the place records, such as en_US or fr_FR</maml:para>
@@ -2103,7 +2103,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of place records to generate</maml:para>
@@ -2114,7 +2114,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -2124,7 +2124,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -2214,7 +2214,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeProduct</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2222,7 +2222,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2230,7 +2230,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2238,7 +2238,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>PriceMin</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
@@ -2246,7 +2246,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Double</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>PriceMax</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
@@ -2254,7 +2254,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Double</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>Taxes</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
@@ -2262,7 +2262,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Double</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
           <maml:name>CategoriesType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2270,7 +2270,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
           <maml:name>CategoriesNumber</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2278,7 +2278,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -2288,7 +2288,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
         <maml:name>CategoriesNumber</maml:name>
         <maml:description>
           <maml:para>The number of categories of each generated product</maml:para>
@@ -2298,7 +2298,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
         <maml:name>CategoriesType</maml:name>
         <maml:description>
           <maml:para>The format of the categories of the generated products</maml:para>
@@ -2311,7 +2311,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the product records, such as en_US or fr_FR</maml:para>
@@ -2323,7 +2323,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>PriceMax</maml:name>
         <maml:description>
           <maml:para>The maximum net price of the generated products, such as 10320.99</maml:para>
@@ -2335,7 +2335,7 @@ PriceMax cannot be lower than PriceMin</maml:para>
           <maml:name>System.Double</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>PriceMin</maml:name>
         <maml:description>
           <maml:para>The minimum net price of the generated products, such as 10.35</maml:para>
@@ -2346,7 +2346,7 @@ PriceMax cannot be lower than PriceMin</maml:para>
           <maml:name>System.Double</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of product records to generate</maml:para>
@@ -2357,7 +2357,7 @@ PriceMax cannot be lower than PriceMin</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -2367,7 +2367,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -2378,7 +2378,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>Taxes</maml:name>
         <maml:description>
           <maml:para>The tax percentage used to calculate the price of the generated products, such as 10 or 10.5</maml:para>
@@ -2483,7 +2483,7 @@ This is an internal helper function</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeResourcePath</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Name</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2494,7 +2494,7 @@ This is an internal helper function</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Name</maml:name>
         <maml:description>
           <maml:para>The name of a file in the Resources folder</maml:para>
@@ -2579,7 +2579,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeText</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2587,7 +2587,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2595,7 +2595,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2603,7 +2603,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Characters</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2611,7 +2611,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -2621,7 +2621,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Characters</maml:name>
         <maml:description>
           <maml:para>The maximum number of characters of the content of each text</maml:para>
@@ -2632,7 +2632,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the text records, such as en_US or it_IT</maml:para>
@@ -2644,7 +2644,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of text records to generate</maml:para>
@@ -2655,7 +2655,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -2665,7 +2665,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -2762,7 +2762,7 @@ This is an internal helper function that is used by all public functions</maml:p
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeUriParameter</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BoundParameter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
@@ -2770,7 +2770,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.Collections.IDictionary</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Exclude</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2778,7 +2778,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>NameMap</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -2789,7 +2789,7 @@ This is an internal helper function that is used by all public functions</maml:p
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>BoundParameter</maml:name>
         <maml:description>
           <maml:para>The $PSBoundParameters dictionary of the calling function</maml:para>
@@ -2799,7 +2799,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.Collections.IDictionary</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Exclude</maml:name>
         <maml:description>
           <maml:para>Names of parameters that are not Faker API query string parameters</maml:para>
@@ -2809,7 +2809,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>NameMap</maml:name>
         <maml:description>
           <maml:para>Hashtable that maps a PowerShell parameter name to a Faker API parameter name</maml:para>
@@ -2897,7 +2897,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FakeUser</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Quantity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2905,7 +2905,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Locale</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2913,7 +2913,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Seed</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2921,7 +2921,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Gender</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2929,7 +2929,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -2939,7 +2939,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Gender</maml:name>
         <maml:description>
           <maml:para>The gender of the generated users</maml:para>
@@ -2951,7 +2951,7 @@ Only the parameters that are used are sent, the Faker API defaults are used for 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Locale</maml:name>
         <maml:description>
           <maml:para>The locale used to generate the user records, such as en_US or fr_FR</maml:para>
@@ -2963,7 +2963,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Quantity</maml:name>
         <maml:description>
           <maml:para>The number of user records to generate</maml:para>
@@ -2974,7 +2974,7 @@ The locale is case sensitive, run Get-FakeLocale to list the documented locales<
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
@@ -2984,7 +2984,7 @@ instead of only the generated records</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Seed</maml:name>
         <maml:description>
           <maml:para>A seed for the random generator</maml:para>
@@ -3080,7 +3080,7 @@ This function runs automatically when the module is imported</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Import-FakeModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
           <maml:name>FakeConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3088,7 +3088,7 @@ This function runs automatically when the module is imported</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
           <maml:name>FakeConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3099,7 +3099,7 @@ This function runs automatically when the module is imported</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FakeConfFile">
         <maml:name>FakeConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
@@ -3111,7 +3111,7 @@ This function runs automatically when the module is imported</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
         <maml:name>FakeConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location of the Celerium.Fake configuration file</maml:para>
@@ -3208,7 +3208,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Invoke-FakeRequest</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ResourceURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3216,7 +3216,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
@@ -3224,7 +3224,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
             <maml:name>System.Collections.IDictionary</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Raw</maml:name>
           <maml:description />
           <dev:type>
@@ -3234,7 +3234,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Raw</maml:name>
         <maml:description>
           <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data) instead of only the data</maml:para>
@@ -3243,7 +3243,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>ResourceURI</maml:name>
         <maml:description>
           <maml:para>Defines the resource uri (url) path of the Faker API resource, such as /persons</maml:para>
@@ -3254,7 +3254,7 @@ An error is thrown when the response is empty, is not valid JSON, does not have 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Dictionary of query string parameters to append to the resource uri, such as
@@ -3333,14 +3333,14 @@ Run Add-FakeBaseURI to set the base URI again</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-FakeBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -3350,7 +3350,7 @@ Run Add-FakeBaseURI to set the base URI again</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -3359,7 +3359,7 @@ Run Add-FakeBaseURI to set the base URI again</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -3420,7 +3420,7 @@ By default configuration files are stored in the following location and will be 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-FakeModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
           <maml:name>FakeConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3428,21 +3428,21 @@ By default configuration files are stored in the following location and will be 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AndVariables</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -3452,7 +3452,7 @@ By default configuration files are stored in the following location and will be 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AndVariables</maml:name>
         <maml:description>
           <maml:para>Define if the Celerium.Fake base URI variable should be removed as well</maml:para>
@@ -3462,7 +3462,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -3471,7 +3471,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FakeConfPath">
         <maml:name>FakeConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location of the Celerium.Fake configuration folder</maml:para>
@@ -3483,7 +3483,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -3568,7 +3568,7 @@ This is an internal helper function that is used by all public functions</maml:p
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Write-FakeLog</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Message</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3576,7 +3576,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Level</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3584,7 +3584,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>FunctionName</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3592,7 +3592,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Indent</maml:name>
           <maml:description />
           <dev:type>
@@ -3602,7 +3602,7 @@ This is an internal helper function that is used by all public functions</maml:p
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>FunctionName</maml:name>
         <maml:description>
           <maml:para>The name of the calling function that is used as the message prefix</maml:para>
@@ -3612,7 +3612,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Indent</maml:name>
         <maml:description>
           <maml:para>Indents the message, used for detail messages that belong to a previous message</maml:para>
@@ -3621,7 +3621,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Level</maml:name>
         <maml:description>
           <maml:para>The stream the message is written to</maml:para>
@@ -3634,7 +3634,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>Message</maml:name>
         <maml:description>
           <maml:para>The message to write</maml:para>
@@ -3679,9 +3679,8 @@ Write-FakeLog -FunctionName 'Get-FakePerson' -Message "Generated [ 10 ] records 
         <maml:introduction>
           <maml:para>```powershell
 $LogSplat = @{ FunctionName = $MyInvocation.MyCommand.Name }
-```</maml:para>
-          <maml:para>&#x80;</maml:para>
-          <maml:para>Write-FakeLog @LogSplat -Message "Query string [ _quantity=5 ]" -Indent</maml:para>
+```
+Write-FakeLog @LogSplat -Message "Query string [ _quantity=5 ]" -Indent</maml:para>
           <maml:para>&#x80;</maml:para>
           <maml:para>Writes an indented message to the verbose stream using a splatted function name</maml:para>
         </maml:introduction>

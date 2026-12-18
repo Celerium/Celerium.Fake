@@ -22,6 +22,7 @@ Generates randomized credit card records using the Faker API
 
 ```
 Get-FakeCreditCard [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

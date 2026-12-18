@@ -22,7 +22,7 @@ Generates randomized address records using the Faker API
 
 ```
 Get-FakeAddress [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-CountryCode] <string>]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

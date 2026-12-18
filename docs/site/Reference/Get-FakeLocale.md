@@ -21,7 +21,7 @@ Lists the documented Faker API locales
 ### __AllParameterSets
 
 ```
-Get-FakeLocale [[-Name] <string>]
+Get-FakeLocale [[-Name] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

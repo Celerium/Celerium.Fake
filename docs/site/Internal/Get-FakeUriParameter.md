@@ -22,7 +22,7 @@ Gets the Faker API query string parameters from a public function
 
 ```
 Get-FakeUriParameter [-BoundParameter] <IDictionary> [[-Exclude] <string[]>]
- [[-NameMap] <hashtable>]
+ [[-NameMap] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

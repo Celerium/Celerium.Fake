@@ -21,7 +21,7 @@ Gets the path of the Celerium.Fake Resources folder or of a file in it
 ### __AllParameterSets
 
 ```
-Get-FakeResourcePath [[-Name] <string>]
+Get-FakeResourcePath [[-Name] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Generates randomized text records using the Faker API
 
 ```
 Get-FakeText [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-Characters] <int>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

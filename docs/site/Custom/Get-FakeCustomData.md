@@ -22,6 +22,7 @@ Generates randomized records with custom fields using the Faker API
 
 ```
 Get-FakeCustomData [-Field] <IDictionary> [-Quantity <int>] [-Locale <string>] [-Seed <int>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

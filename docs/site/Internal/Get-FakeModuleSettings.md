@@ -22,6 +22,7 @@ Gets the saved Celerium.Fake configuration settings
 
 ```
 Get-FakeModuleSettings [[-FakeConfigPath] <string>] [[-FakeConfigFile] <string>] [-OpenConfigFile]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Generates randomized product records using the Faker API
 ```
 Get-FakeProduct [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-PriceMin] <double>]
  [[-PriceMax] <double>] [[-Taxes] <double>] [[-CategoriesType] <string>] [[-CategoriesNumber] <int>]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

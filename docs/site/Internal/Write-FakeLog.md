@@ -22,6 +22,7 @@ Writes a Celerium.Fake log message
 
 ```
 Write-FakeLog [-Message] <string> [-Level <string>] [-FunctionName <string>] [-Indent]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -57,7 +58,6 @@ Writes "[ Get-FakePerson ] - Generated [ 10 ] records for [ /persons ]" to the v
 ```powershell
 $LogSplat = @{ FunctionName = $MyInvocation.MyCommand.Name }
 ```
-
 Write-FakeLog @LogSplat -Message "Query string [ _quantity=5 ]" -Indent
 
 Writes an indented message to the verbose stream using a splatted function name

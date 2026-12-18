@@ -21,7 +21,7 @@ Removes the Faker API base URI global variable
 ### __AllParameterSets
 
 ```
-Remove-FakeBaseURI [-WhatIf] [-Confirm]
+Remove-FakeBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Exports the Faker API base URI to a configuration file
 
 ```
 Export-FakeModuleSettings [[-FakeConfigPath] <string>] [[-FakeConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
