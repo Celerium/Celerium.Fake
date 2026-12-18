@@ -1,0 +1,134 @@
+name: Release
+
+# Builds, tests, & publishes Celerium.Fake to the PowerShell Gallery (PSGallery)
+#
+# Runs when a version tag (such as v1.0.0) is pushed, or manually
+#   - A tag must match the ModuleVersion of Celerium.Fake/Celerium.Fake.psd1
+#   - A manual run is a dry run by default, it builds & tests the module, creates the release ZIP archive &
+#     the NuGet package, & uploads them as workflow artifacts without publishing anything
+#   - A release publishes the package to the PowerShell Gallery & attaches the ZIP archive (offline installations)
+#     to the GitHub release, the Changelog workflow then adds the release notes to CHANGELOG.md
+#
+# Add the PowerShell Gallery API key as the PSGALLERY_API_KEY repository secret to publish
+# Nothing is published to GitHub Packages
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build, test, & create the release files, but do not publish or create a release)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  release:
+    name: Build, test, & publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      dry_run: ${{ steps.version.outputs.dry_run }}
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the module version
+        id: version
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.Fake/Celerium.Fake.psd1).ModuleVersion
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$Version") {
+            throw "The tag [ $env:GITHUB_REF_NAME ] does not match the manifest version [ v$Version ]"
+          }
+          $DryRun = "$env:DRY_RUN" -eq 'true'
+
+          # A version that already has a tag is only released from the commit of that tag, so the
+          # Gallery package, the ZIP archive, & the tag always contain the same source
+          if (-not $DryRun) {
+            git fetch --tags --force --quiet origin
+            $TagCommit = git rev-parse --verify --quiet "refs/tags/v$Version^{commit}"
+            $HeadCommit = git rev-parse HEAD
+            if ($TagCommit -and $TagCommit -ne $HeadCommit) {
+              throw "The tag [ v$Version ] points to [ $TagCommit ] instead of the current commit [ $HeadCommit ], increase the ModuleVersion or run the workflow from the tag"
+            }
+            $global:LASTEXITCODE = 0
+          }
+
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "tag=v$Version"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "dry_run=$($DryRun.ToString().ToLowerInvariant())"
+          Write-Output "Version [ $Version ] - Dry run [ $DryRun ]"
+
+      - name: Install prerequisites
+        run: ./build/Install-Prerequisites.ps1 -Verbose
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
+
+      - name: Test the built module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget built
+
+      - name: Create the release ZIP archive
+        run: ./build/Publish-CeleriumModule.ps1 -Target Zip -Version $env:MODULE_VERSION -Verbose
+
+      - name: Create the NuGet package (dry run)
+        if: steps.version.outputs.dry_run == 'true'
+        run: ./build/Publish-CeleriumModule.ps1 -Target Package -Version $env:MODULE_VERSION -SkipPublish -Verbose
+
+      - name: Create & publish the NuGet package to the PowerShell Gallery
+        if: steps.version.outputs.dry_run != 'true'
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: ./build/Publish-CeleriumModule.ps1 -Target Package -Version $env:MODULE_VERSION -Verbose
+
+      - name: Upload the release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: Celerium.Fake-${{ env.MODULE_VERSION }}-release
+          path: |
+            build/Release/*.zip
+            build/Release/*.nupkg
+          if-no-files-found: error
+
+      - name: Create the GitHub release
+        if: steps.version.outputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $Tag = "v$env:MODULE_VERSION"
+          $ZipPath = "./build/Release/Celerium.Fake-$env:MODULE_VERSION.zip"
+          gh release view $Tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "The release [ $Tag ] already exists, uploading the ZIP archive"
+            gh release upload $Tag $ZipPath --clobber
+            exit $LASTEXITCODE
+          }
+          gh release create $Tag $ZipPath --target (git rev-parse HEAD) --title $Tag --generate-notes
+          exit $LASTEXITCODE
+
+  changelog:
+    name: Update the changelog
+    needs: release
+    if: needs.release.outputs.dry_run != 'true'
+    uses: ./.github/workflows/changelog.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+    permissions:
+      contents: write

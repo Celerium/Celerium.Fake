@@ -1,0 +1,3703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Add-FakeBaseURI</command:name>
+      <maml:description>
+        <maml:para>Sets the base URI for the Faker API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>FakeBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-FakeBaseURI cmdlet sets the base URI which is used
+to construct the full URI for all Faker API calls
+
+The base URI includes the version of the Faker API, by default https://fakerapi.it/api/v2 is used
+
+Only the scheme, host, &amp; path of the URL are kept, a trailing slash is removed</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-FakeBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseURI</maml:name>
+        <maml:description>
+          <maml:para>Sets the base URI for the Faker API connection</maml:para>
+          <maml:para>The URL must use https, a self hosted Faker API instance can be used</maml:para>
+          <maml:para>Default value: https://fakerapi.it/api/v2</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FakeBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://fakerapi.it/api/v2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'https://faker.example.org/api/v2' | Add-FakeBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI is passed in from the pipeline and will use https://faker.example.org/api/v2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Add-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Add-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#base-url</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>ConvertTo-FakeQueryString</command:name>
+      <maml:description>
+        <maml:para>Converts uri filter parameters into a query string</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>FakeQueryString</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The ConvertTo-FakeQueryString cmdlet converts &amp; formats a dictionary of
+parameters into a url encoded query string that is later appended to
+the resource uri of a Faker API call
+
+This is an internal helper function that is used by Invoke-FakeRequest
+
+Conversion rules:
+    - The order of the dictionary is kept, use an ordered dictionary for a predictable order
+    - $null values are skipped
+    - Names &amp; values are url encoded, the leading underscore of Faker API parameters is kept
+    - Dates are formatted as yyyy-MM-dd (the Y-m-d format of the Faker API)
+    - Booleans are sent as lowercase true\false
+    - Numbers are formatted with the invariant culture, so 10.35 is never sent as 10,35
+    - Arrays, hashtables, &amp; objects are not supported &amp; throw an error</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-FakeQueryString</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.IDictionary</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Dictionary of query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.IDictionary</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Collections.IDictionary</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-FakeQueryString -UriFilter ([ordered]@{ '_quantity' = 5; '_locale' = 'fr_FR' })
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns '_quantity=5&amp;_locale=fr_FR'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-FakeQueryString -UriFilter ([ordered]@{ '_birthday_start' = [datetime]'2000-01-31'; 'full name' = 'name' })
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns '_birthday_start=2000-01-31&amp;full%20name=name'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/ConvertTo-FakeQueryString.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/ConvertTo-FakeQueryString.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Export-FakeModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Exports the Faker API base URI to a configuration file</maml:para>
+      </maml:description>
+      <command:verb>Export</command:verb>
+      <command:noun>FakeModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Export-FakeModuleSettings cmdlet exports the Faker API base URI to a configuration file
+so that it is loaded automatically when the module is imported
+
+The Faker API does not use authentication, no API key or other secret is stored</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Export-FakeModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-FakeModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the base URI is set then exports its value
+to the current user's Celerium.Fake configuration file located at:
+    $env:USERPROFILE\Celerium.Fake\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-FakeModuleSettings -FakeConfigPath C:\Celerium.Fake -FakeConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the base URI is set then exports its value
+to the current user's Celerium.Fake configuration file located at:
+    C:\Celerium.Fake\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Export-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Export-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeAddress</command:name>
+      <maml:description>
+        <maml:para>Generates randomized address records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeAddress</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeAddress cmdlet invokes the GET method of the Faker API /addresses resource
+&amp; returns randomly generated addresses
+
+Each address has the id, street, streetName, buildingNumber, city, zipcode, country,
+country_code, latitude, &amp; longitude properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeAddress</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>CountryCode</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>CountryCode</maml:name>
+        <maml:description>
+          <maml:para>Forces the country of the generated addresses</maml:para>
+          <maml:para>Use an ISO 3166-1 two letter country code such as FR or a locale such as en_US</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the address records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of address records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/addresses</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeAddress
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 addresses that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeAddress -Quantity 5 -Locale 'fr_FR' -CountryCode 'FR'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 French addresses located in France</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeAddress -Quantity 1 -Seed 12345 -Raw
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the full response, the same address is returned every time the seed 12345 is used</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Addresses/Get-FakeAddress.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Addresses/Get-FakeAddress.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeBaseURI</command:name>
+      <maml:description>
+        <maml:para>Shows the Faker API base URI</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeBaseURI cmdlet shows the Faker API base URI from
+the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeBaseURI</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the Faker API base URI value defined in the global variable, such as https://fakerapi.it/api/v2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeBook</command:name>
+      <maml:description>
+        <maml:para>Generates randomized book records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeBook</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeBook cmdlet invokes the GET method of the Faker API /books resource
+&amp; returns randomly generated books
+
+Each book has the id, title, author, genre, description, isbn, image, published, &amp; publisher properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeBook</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the book records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of book records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/books</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeBook
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 books that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeBook -Quantity 25 -Locale 'it_IT'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 25 books that use the it_IT locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Books/Get-FakeBook.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Books/Get-FakeBook.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeCompany</command:name>
+      <maml:description>
+        <maml:para>Generates randomized company records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeCompany</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeCompany cmdlet invokes the GET method of the Faker API /companies resource
+&amp; returns randomly generated companies
+
+Each company has the id, name, email, vat, phone, country, addresses, website, image, &amp; contact properties
+The addresses property is an array of addresses &amp; the contact property is a person
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeCompany</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the company records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of company records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/companies</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCompany
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 companies that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCompany -Quantity 3 -Locale 'de_DE' | Select-Object -Property name, email, phone
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the name, email, &amp; phone of 3 companies that use the de_DE locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Companies/Get-FakeCompany.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Companies/Get-FakeCompany.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeCreditCard</command:name>
+      <maml:description>
+        <maml:para>Generates randomized credit card records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeCreditCard</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeCreditCard cmdlet invokes the GET method of the Faker API /creditCards resource
+&amp; returns randomly generated credit cards
+
+Each credit card has the type, number, expiration, &amp; owner properties
+
+The generated data is fake &amp; is only meant for testing, it cannot be used for payments
+
+Version 2 of the Faker API uses the /creditCards path, the /credit_cards path of version 1 returns a 404 error
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeCreditCard</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the credit card records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of credit card records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/creditCards</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCreditCard
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 credit cards that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCreditCard -Quantity 100 -Locale 'en_GB'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 100 credit cards that use the en_GB locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/CreditCards/Get-FakeCreditCard.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/CreditCards/Get-FakeCreditCard.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeCustomData</command:name>
+      <maml:description>
+        <maml:para>Generates randomized records with custom fields using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeCustomData</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeCustomData cmdlet invokes the GET method of the Faker API /custom resource
+&amp; returns randomly generated records that only have the requested fields
+
+Each field is a name &amp; a Faker API field type (provider), such as
+@{ name = 'firstName'; birthday = 'date' }.
+Every field name is sent as a query string
+parameter with its field type as the value &amp; every generated record has a property for each field
+
+Run Get-FakeCustomFieldType to list the documented field types, other field types supported
+by the Faker API can also be used.
+The Faker API returns null for an unknown field type &amp;
+can return a 500 error for some unknown field types
+
+Field names are validated before the request is sent:
+    - A field name cannot start with an underscore, those names are reserved for Faker API parameters
+    - A field name cannot contain whitespace, a period, or square brackets, the Faker API changes or rejects them
+
+Field types are validated before the request is sent:
+    - A field type must start with a letter &amp; can only contain letters, numbers, &amp; underscores
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeCustomData</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Field</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.IDictionary</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Field</maml:name>
+        <maml:description>
+          <maml:para>A dictionary of field names &amp; Faker API field types</maml:para>
+          <maml:para>Use an ordered dictionary, such as [ordered]@{ name = 'firstName'; surname = 'lastName' },
+to keep the order of the fields in the generated records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.IDictionary</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/custom</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCustomData -Field ([ordered]@{ name = 'firstName'; surname = 'lastName'; from = 'country'; birthday = 'date'; vatId = 'vat' })
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 records with the name, surname, from, birthday, &amp; vatId properties in that order</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCustomData -Field @{ login = 'userName'; mail = 'freeEmail'; ip = 'ip' } -Quantity 100 -Locale 'de_DE'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 100 records with a user name, a free email address, &amp; an IP address that use the de_DE locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCustomData -Field ([ordered]@{ row = 'counter'; pokemon = 'pokemon' }) -Quantity 5 -Seed 1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 numbered records with a Pokemon name, the same records are returned every time the seed 1 is used</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Custom/Get-FakeCustomData.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Custom/Get-FakeCustomData.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeCustomFieldType</command:name>
+      <maml:description>
+        <maml:para>Lists the documented Faker API custom field types</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeCustomFieldType</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeCustomFieldType cmdlet lists the field types (providers) that are documented
+for the Faker API /custom resource, such as firstName, date, or country
+
+Each field type has the Name, Alias, &amp; Example properties.
+The alias is the documented
+snake_case name of a field type, such as first_name for firstName
+
+The list is stored in the Resources folder of the module, no request is sent to the Faker API
+
+A field type is used as a value of the -Field parameter of Get-FakeCustomData
+The Faker API can support field types that are not listed</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeCustomFieldType</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Filters the field types by name or alias, wildcards are supported</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCustomFieldType
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Lists every documented custom field type</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeCustomFieldType -Name '*email*'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Lists the email field types, such as email, freeEmail, &amp; companyEmail</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Reference/Get-FakeCustomFieldType.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Reference/Get-FakeCustomFieldType.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeImage</command:name>
+      <maml:description>
+        <maml:para>Generates randomized image records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeImage</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeImage cmdlet invokes the GET method of the Faker API /images resource
+&amp; returns randomly generated image information
+
+Each image has the title, description, &amp; url properties.
+The url points to an
+image of the requested size, the image itself is not downloaded
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeImage</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ImageType</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Width</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Height</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Height</maml:name>
+        <maml:description>
+          <maml:para>The height of the image in pixels</maml:para>
+          <maml:para>The Faker API default is 480</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ImageType</maml:name>
+        <maml:description>
+          <maml:para>The type of image, sent as the _type parameter</maml:para>
+          <maml:para>Allowed values:
+'any', 'pokemon'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the image records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of image records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Width</maml:name>
+        <maml:description>
+          <maml:para>The width of the image in pixels</maml:para>
+          <maml:para>The Faker API default is 640</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/images</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeImage
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 images that are 640 x 480 pixels</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeImage -Quantity 5 -ImageType 'any' -Width 300 -Height 300
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 images that are 300 x 300 pixels</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeImage -Quantity 3 -ImageType 'pokemon'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 3 Pokemon images</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Images/Get-FakeImage.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Images/Get-FakeImage.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeLocale</command:name>
+      <maml:description>
+        <maml:para>Lists the documented Faker API locales</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeLocale</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeLocale cmdlet lists the locales that are documented by the Faker API,
+such as en_US, fr_FR, or it_IT
+
+The list is stored in the Resources folder of the module, no request is sent to the Faker API
+
+A locale is used with the -Locale parameter of every Get-Fake* function that generates data
+The Faker API can support locales that are not listed &amp; ignores an unknown locale (en_US is used)</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeLocale</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Filters the locales by name, wildcards are supported</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeLocale
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Lists every documented locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeLocale -Name 'fr_*'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Lists the French locales, such as fr_BE, fr_CA, fr_CH, &amp; fr_FR</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Reference/Get-FakeLocale.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Reference/Get-FakeLocale.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#params_locale</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Gets the saved Celerium.Fake configuration settings</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeModuleSettings cmdlet gets the saved Celerium.Fake configuration settings
+from the local system
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>OpenConfigFile</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>OpenConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Opens the Celerium.Fake configuration file</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the contents of the configuration file that was created with the
+Export-FakeModuleSettings cmdlet</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the Celerium.Fake configuration file is:
+    $env:USERPROFILE\Celerium.Fake\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeModuleSettings -FakeConfigPath C:\Celerium.Fake -FakeConfigFile MyConfig.psd1 -OpenConfigFile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Opens the configuration file from the defined location in the default editor</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the Celerium.Fake configuration file in this example is:
+    C:\Celerium.Fake\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakePerson</command:name>
+      <maml:description>
+        <maml:para>Generates randomized person records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakePerson</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakePerson cmdlet invokes the GET method of the Faker API /persons resource
+&amp; returns randomly generated personal information
+
+Each person has the id, firstname, lastname, email, phone, birthday, gender, address,
+website, &amp; image properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakePerson</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Gender</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BirthdayStart</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BirthdayEnd</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BirthdayEnd</maml:name>
+        <maml:description>
+          <maml:para>The latest birthday of the generated persons, only the date is sent (yyyy-MM-dd)</maml:para>
+          <maml:para>The Faker API default is today
+BirthdayEnd cannot be earlier than BirthdayStart</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BirthdayStart</maml:name>
+        <maml:description>
+          <maml:para>The earliest birthday of the generated persons, only the date is sent (yyyy-MM-dd)</maml:para>
+          <maml:para>The Faker API default is 90 years ago</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Gender</maml:name>
+        <maml:description>
+          <maml:para>The gender of the generated persons</maml:para>
+          <maml:para>Allowed values:
+'male', 'female', 'other'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the person records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of person records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/persons</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakePerson
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 persons that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakePerson -Quantity 10 -Locale 'en_US' -Gender 'female'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 female persons that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakePerson -Quantity 5 -BirthdayStart '1990-01-01' -BirthdayEnd '1999-12-31'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 persons that were born in the 1990s</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Persons/Get-FakePerson.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Persons/Get-FakePerson.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakePlace</command:name>
+      <maml:description>
+        <maml:para>Generates randomized geographical place records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakePlace</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakePlace cmdlet invokes the GET method of the Faker API /places resource
+&amp; returns randomly generated geographical places
+
+Each place has the latitude &amp; longitude properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakePlace</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the place records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of place records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/places</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakePlace
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 places</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakePlace -Quantity 100 -Seed 42
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 100 places, the same places are returned every time the seed 42 is used</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Places/Get-FakePlace.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Places/Get-FakePlace.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeProduct</command:name>
+      <maml:description>
+        <maml:para>Generates randomized product records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeProduct</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeProduct cmdlet invokes the GET method of the Faker API /products resource
+&amp; returns randomly generated products
+
+Each product has the id, name, description, ean, upc, image, images, net_price, taxes,
+price, categories, &amp; tags properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeProduct</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>PriceMin</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Double</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>PriceMax</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Double</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Taxes</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">double</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Double</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>CategoriesType</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>CategoriesNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>CategoriesNumber</maml:name>
+        <maml:description>
+          <maml:para>The number of categories of each generated product</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>CategoriesType</maml:name>
+        <maml:description>
+          <maml:para>The format of the categories of the generated products</maml:para>
+          <maml:para>The Faker API default is integer</maml:para>
+          <maml:para>Allowed values:
+'integer', 'string', 'uuid'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the product records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>PriceMax</maml:name>
+        <maml:description>
+          <maml:para>The maximum net price of the generated products, such as 10320.99</maml:para>
+          <maml:para>The Faker API does not use a maximum by default
+PriceMax cannot be lower than PriceMin</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Double</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Double</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>PriceMin</maml:name>
+        <maml:description>
+          <maml:para>The minimum net price of the generated products, such as 10.35</maml:para>
+          <maml:para>The Faker API default is 0.01</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Double</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Double</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of product records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Taxes</maml:name>
+        <maml:description>
+          <maml:para>The tax percentage used to calculate the price of the generated products, such as 10 or 10.5</maml:para>
+          <maml:para>The Faker API default is 22.
+The Faker API does not limit the value, decimals,
+negative values, &amp; values above 100 are accepted</maml:para>
+          <maml:para>The Faker API ignores a value of 0 &amp; uses the default, so 0 is sent as 0.0</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Double</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Double</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/products</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeProduct
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 products that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeProduct -Quantity 10 -Taxes 10 -CategoriesType 'string'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 products with a 10 percent tax &amp; categories that are strings</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeProduct -Quantity 5 -PriceMin 20.50 -PriceMax 99.99 -CategoriesNumber 2
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 products with a net price between 20.50 &amp; 99.99 that each have 2 categories</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Products/Get-FakeProduct.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Products/Get-FakeProduct.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeResourcePath</command:name>
+      <maml:description>
+        <maml:para>Gets the path of the Celerium.Fake Resources folder or of a file in it</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeResourcePath</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeResourcePath cmdlet returns the full path of the Resources folder of the
+Celerium.Fake module, or the full path of a file in the Resources folder
+
+The path is based on the location the module was imported from, so it works for both the
+source module &amp; the built module without hard coded paths
+
+This is an internal helper function</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeResourcePath</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>The name of a file in the Resources folder</maml:para>
+          <maml:para>Only a file name can be used, paths such as ..\file.psd1 are not allowed</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeResourcePath
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the full path of the Resources folder</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeResourcePath -Name 'FakeApiReference.psd1'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the full path of the FakeApiReference.psd1 file, an error is thrown when the file does not exist</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeResourcePath.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeResourcePath.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeText</command:name>
+      <maml:description>
+        <maml:para>Generates randomized text records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeText</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeText cmdlet invokes the GET method of the Faker API /texts resource
+&amp; returns randomly generated text content
+
+Each text has the title, author, genre, &amp; content properties
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeText</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Characters</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Characters</maml:name>
+        <maml:description>
+          <maml:para>The maximum number of characters of the content of each text</maml:para>
+          <maml:para>The Faker API default is 200</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the text records, such as en_US or it_IT</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of text records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/texts</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeText
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 texts with up to 200 characters of content</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeText -Quantity 3 -Locale 'it_IT' -Characters 250
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 3 texts that use the it_IT locale with up to 250 characters of content</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Texts/Get-FakeText.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Texts/Get-FakeText.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeUriParameter</command:name>
+      <maml:description>
+        <maml:para>Gets the Faker API query string parameters from a public function</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeUriParameter</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeUriParameter cmdlet filters the bound parameters of a public
+function down to only the ones that are sent as Faker API query string parameters
+&amp; converts their PowerShell names to the Faker API names
+
+PowerShell common parameters, module parameters (Raw), &amp; any parameter defined with
+-Exclude are removed
+
+A parameter without a mapping is converted from PascalCase to the underscore prefixed
+snake_case name used by the Faker API, such as Quantity = _quantity &amp; CategoriesType = _categories_type
+
+The parameters are returned in an ordered dictionary sorted by their Faker API name so that
+the same request always creates the same query string
+
+This is an internal helper function that is used by all public functions</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeUriParameter</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>BoundParameter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.IDictionary</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Exclude</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>NameMap</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>BoundParameter</maml:name>
+        <maml:description>
+          <maml:para>The $PSBoundParameters dictionary of the calling function</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.IDictionary</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Exclude</maml:name>
+        <maml:description>
+          <maml:para>Names of parameters that are not Faker API query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>NameMap</maml:name>
+        <maml:description>
+          <maml:para>Hashtable that maps a PowerShell parameter name to a Faker API parameter name</maml:para>
+          <maml:para>Used when the Faker API name is not the snake_case version of the PowerShell name, such as ImageType = _type</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Collections.Specialized.OrderedDictionary</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeUriParameter -BoundParameter $PSBoundParameters
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns an ordered dictionary such as @{ _locale = 'fr_FR'; _quantity = 5 }</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeUriParameter -BoundParameter $PSBoundParameters -Exclude 'Field' -NameMap @{ ImageType = '_type' }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the bound parameters except the Field parameter, ImageType is sent as _type</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeUriParameter.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Get-FakeUriParameter.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FakeUser</command:name>
+      <maml:description>
+        <maml:para>Generates randomized user records using the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FakeUser</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FakeUser cmdlet invokes the GET method of the Faker API /users resource
+&amp; returns randomly generated user account information
+
+Each user has the id, uuid, firstname, lastname, username, password, email, ip,
+macAddress, website, &amp; image properties
+
+The generated passwords are random test data &amp; are not secrets
+
+Only the parameters that are used are sent, the Faker API defaults are used for every other parameter</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FakeUser</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Quantity</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Locale</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Seed</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Gender</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Gender</maml:name>
+        <maml:description>
+          <maml:para>The gender of the generated users</maml:para>
+          <maml:para>Allowed values:
+'male', 'female'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Locale</maml:name>
+        <maml:description>
+          <maml:para>The locale used to generate the user records, such as en_US or fr_FR</maml:para>
+          <maml:para>The Faker API default is en_US &amp; an unknown locale is ignored by the Faker API (en_US is used)
+The locale is case sensitive, run Get-FakeLocale to list the documented locales</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Quantity</maml:name>
+        <maml:description>
+          <maml:para>The number of user records to generate</maml:para>
+          <maml:para>The Faker API default is 10, the minimum is 1 &amp; the maximum is 1000</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data)
+instead of only the generated records</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Seed</maml:name>
+        <maml:description>
+          <maml:para>A seed for the random generator</maml:para>
+          <maml:para>The same request with the same seed always returns the same records</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/users</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeUser
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 10 users that use the en_US locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FakeUser -Quantity 100 -Gender 'male'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 100 male users</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Users/Get-FakeUser.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Users/Get-FakeUser.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Import-FakeModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Imports the Celerium.Fake configuration settings to the current session</maml:para>
+      </maml:description>
+      <command:verb>Import</command:verb>
+      <command:noun>FakeModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Import-FakeModuleSettings cmdlet imports the Faker API base URI stored in the
+Celerium.Fake configuration file to the users current session &amp; sets the user agent
+that is sent with every request
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.Fake
+
+The FAKE_BASE_URI environment variable is also supported and takes
+precedence over the value stored in the configuration file
+
+When no base URI is found the default base URI (https://fakerapi.it/api/v2) is used
+
+This function runs automatically when the module is imported</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Import-FakeModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FakeConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Celerium.Fake configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-FakeModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-FakeModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the Celerium.Fake configuration file is:
+    $env:USERPROFILE\Celerium.Fake\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-FakeModuleSettings -FakeConfigPath C:\Celerium.Fake -FakeConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-FakeModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the Celerium.Fake configuration file in this example is:
+    C:\Celerium.Fake\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Import-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Import-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Invoke-FakeRequest</command:name>
+      <maml:description>
+        <maml:para>Makes a request to the Faker API</maml:para>
+      </maml:description>
+      <command:verb>Invoke</command:verb>
+      <command:noun>FakeRequest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Invoke-FakeRequest cmdlet sends a GET request to the Faker API &amp; returns
+the generated data
+
+This is an internal function that is used by all public functions
+
+The Faker API does not use authentication, every resource is a read-only GET request
+
+Every Faker API response is wrapped in an object with the status, code, locale, seed,
+total, &amp; data properties.
+By default only the data property is returned (the generated records),
+use -Raw to return the full response
+
+Requests that fail because of rate limiting (429) or a temporary server problem (502, 503, 504)
+or a network error are retried up to 3 times.
+The Faker API allows 60 requests per minute
+
+An error is thrown when the response is empty, is not valid JSON, does not have an OK status
+&amp; a 200 code, or does not have a data property with an array of records</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Invoke-FakeRequest</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">IDictionary</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.IDictionary</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full Faker API response (status, code, locale, seed, total, &amp; data) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceURI</maml:name>
+        <maml:description>
+          <maml:para>Defines the resource uri (url) path of the Faker API resource, such as /persons</maml:para>
+          <maml:para>The path is appended to the base URI defined by Add-FakeBaseURI</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Dictionary of query string parameters to append to the resource uri, such as
+_quantity, _locale, or the fields of the /custom resource</maml:para>
+          <maml:para>Use an ordered dictionary to control the order of the query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.IDictionary</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.IDictionary</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/v2/{resource}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-FakeRequest -ResourceURI '/persons' -UriFilter ([ordered]@{ _quantity = 5; _locale = 'fr_FR' })
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 5 generated persons that use the fr_FR locale</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-FakeRequest -ResourceURI '/places' -Raw
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the full response of the /places resource, including the total &amp; seed properties</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Invoke-FakeRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Invoke-FakeRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://fakerapi.it/#docs</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-FakeBaseURI</command:name>
+      <maml:description>
+        <maml:para>Removes the Faker API base URI global variable</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>FakeBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-FakeBaseURI cmdlet removes the Faker API base URI from
+the global variable
+
+Run Add-FakeBaseURI to set the base URI again</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-FakeBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FakeBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Faker API base URI value from the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Remove-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Remove-FakeBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-FakeModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Removes the stored Celerium.Fake configuration folder</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>FakeModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-FakeModuleSettings cmdlet removes the Celerium.Fake configuration folder and its files
+This cmdlet also has the option to remove the Celerium.Fake base URI variable as well
+
+By default configuration files are stored in the following location and will be removed:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-FakeModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FakeConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AndVariables</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AndVariables</maml:name>
+        <maml:description>
+          <maml:para>Define if the Celerium.Fake base URI variable should be removed as well</maml:para>
+          <maml:para>By default the variable is not removed</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FakeConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FakeConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the Celerium.Fake configuration folder</maml:para>
+          <maml:para>By default the configuration folder is located at:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FakeModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the default configuration folder exists and removes it if it does</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the Celerium.Fake configuration folder is:
+    $env:USERPROFILE\Celerium.Fake</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FakeModuleSettings -FakeConfigPath C:\Celerium.Fake -AndVariables
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the defined configuration folder exists and removes it if it does
+If the base URI variable exists then it is removed as well</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the Celerium.Fake configuration folder in this example is:
+    C:\Celerium.Fake</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Remove-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Remove-FakeModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Write-FakeLog</command:name>
+      <maml:description>
+        <maml:para>Writes a Celerium.Fake log message</maml:para>
+      </maml:description>
+      <command:verb>Write</command:verb>
+      <command:noun>FakeLog</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Write-FakeLog cmdlet writes a consistently formatted log message to the
+verbose, debug, or warning stream
+
+Messages are prefixed with the name of the calling function, such as
+[ Get-FakePerson ] - Requesting [ 10 ] records
+
+The verbose &amp; debug preferences of the calling function are honored, so the
+messages are shown when a public function is called with -Verbose or -Debug
+
+This is an internal helper function that is used by all public functions</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Write-FakeLog</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Message</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Level</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>FunctionName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Indent</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>FunctionName</maml:name>
+        <maml:description>
+          <maml:para>The name of the calling function that is used as the message prefix</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Indent</maml:name>
+        <maml:description>
+          <maml:para>Indents the message, used for detail messages that belong to a previous message</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Level</maml:name>
+        <maml:description>
+          <maml:para>The stream the message is written to</maml:para>
+          <maml:para>Allowed values:
+'Verbose', 'Debug', 'Warning'</maml:para>
+          <maml:para>Default value: Verbose</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Message</maml:name>
+        <maml:description>
+          <maml:para>The message to write</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A - This function does not use a Faker API endpoint</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Write-FakeLog -FunctionName 'Get-FakePerson' -Message "Generated [ 10 ] records for [ /persons ]"
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Writes "[ Get-FakePerson ] - Generated [ 10 ] records for [ /persons ]" to the verbose stream</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$LogSplat = @{ FunctionName = $MyInvocation.MyCommand.Name }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Write-FakeLog @LogSplat -Message "Query string [ _quantity=5 ]" -Indent</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Writes an indented message to the verbose stream using a splatted function name</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Write-FakeLog.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.Fake/site/Internal/Write-FakeLog.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
