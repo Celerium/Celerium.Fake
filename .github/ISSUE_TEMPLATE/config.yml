@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://celerium.github.io/Celerium.Fake/
+    about: Browse the project's guides and reference documentation
+  - name: Faker API documentation
+    url: https://fakerapi.it/#docs
+    about: Browse the Faker API documentation
+  - name: Website
+    url: https://celerium.org
+    about: Check my website
