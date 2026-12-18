@@ -21,7 +21,7 @@ Makes a request to the Faker API
 ### __AllParameterSets
 
 ```
-Invoke-FakeRequest [-ResourceURI] <string> [[-UriFilter] <IDictionary>] [-Raw]
+Invoke-FakeRequest [-ResourceURI] <string> [[-UriFilter] <IDictionary>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

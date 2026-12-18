@@ -21,7 +21,7 @@ Sets the base URI for the Faker API connection
 ### __AllParameterSets
 
 ```
-Add-FakeBaseURI [[-BaseURI] <string>]
+Add-FakeBaseURI [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

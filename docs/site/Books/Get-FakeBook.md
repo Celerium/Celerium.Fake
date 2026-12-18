@@ -21,7 +21,7 @@ Generates randomized book records using the Faker API
 ### __AllParameterSets
 
 ```
-Get-FakeBook [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw]
+Get-FakeBook [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

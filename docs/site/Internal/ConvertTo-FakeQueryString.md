@@ -21,7 +21,7 @@ Converts uri filter parameters into a query string
 ### __AllParameterSets
 
 ```
-ConvertTo-FakeQueryString [[-UriFilter] <IDictionary>]
+ConvertTo-FakeQueryString [[-UriFilter] <IDictionary>] [<CommonParameters>]
 ```
 
 ## ALIASES

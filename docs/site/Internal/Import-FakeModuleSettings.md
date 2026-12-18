@@ -22,6 +22,7 @@ Imports the Celerium.Fake configuration settings to the current session
 
 ```
 Import-FakeModuleSettings [[-FakeConfigPath] <string>] [[-FakeConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

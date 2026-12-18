@@ -21,7 +21,7 @@ Generates randomized company records using the Faker API
 ### __AllParameterSets
 
 ```
-Get-FakeCompany [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw]
+Get-FakeCompany [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

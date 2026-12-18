@@ -21,7 +21,7 @@ Lists the documented Faker API custom field types
 ### __AllParameterSets
 
 ```
-Get-FakeCustomFieldType [[-Name] <string>]
+Get-FakeCustomFieldType [[-Name] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

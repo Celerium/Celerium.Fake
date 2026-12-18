@@ -22,7 +22,7 @@ Generates randomized person records using the Faker API
 
 ```
 Get-FakePerson [[-Quantity] <int>] [[-Locale] <string>] [[-Seed] <int>] [[-Gender] <string>]
- [[-BirthdayStart] <datetime>] [[-BirthdayEnd] <datetime>] [-Raw]
+ [[-BirthdayStart] <datetime>] [[-BirthdayEnd] <datetime>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

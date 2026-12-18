@@ -21,7 +21,7 @@ Shows the Faker API base URI
 ### __AllParameterSets
 
 ```
-Get-FakeBaseURI
+Get-FakeBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES
