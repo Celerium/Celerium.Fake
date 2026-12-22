@@ -2,18 +2,19 @@ name: Release
 
 # Builds, tests, & publishes Celerium.Fake to the PowerShell Gallery (PSGallery)
 #
-# Runs when a version tag (such as v1.0.0) is pushed, or manually
+# Runs when a version tag (such as v1.0.0) is pushed, on every push to main (always a dry run), or manually
 #   - A tag must match the ModuleVersion of Celerium.Fake/Celerium.Fake.psd1
 #   - A manual run is a dry run by default, it builds & tests the module, creates the release ZIP archive &
 #     the NuGet package, & uploads them as workflow artifacts without publishing anything
 #   - A release publishes the package to the PowerShell Gallery & attaches the ZIP archive (offline installations)
-#     to the GitHub release, the Changelog workflow then adds the release notes to CHANGELOG.md
+#     to the GitHub release, the ChangeLog workflow then adds the release notes to CHANGELOG.md after this workflow succeeds
 #
 # Add the PowerShell Gallery API key as the PSGALLERY_API_KEY repository secret to publish
 # Nothing is published to GitHub Packages
 
 on:
   push:
+    branches: [ "main" ]
     tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
@@ -51,7 +52,7 @@ jobs:
       - name: Get the module version
         id: version
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DRY_RUN: ${{ (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           $Version = (Import-PowerShellDataFile -Path ./Celerium.Fake/Celerium.Fake.psd1).ModuleVersion
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$Version") {
@@ -122,13 +123,3 @@ jobs:
           }
           gh release create $Tag $ZipPath --target (git rev-parse HEAD) --title $Tag --generate-notes
           exit $LASTEXITCODE
-
-  changelog:
-    name: Update the changelog
-    needs: release
-    if: needs.release.outputs.dry_run != 'true'
-    uses: ./.github/workflows/changelog.yml
-    with:
-      tag: ${{ needs.release.outputs.tag }}
-    permissions:
-      contents: write

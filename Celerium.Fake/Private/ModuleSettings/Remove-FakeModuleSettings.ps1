@@ -61,13 +61,19 @@ function Remove-FakeModuleSettings {
 
         if (Test-Path -Path $FakeConfigPath) {
 
-            Remove-Item -Path $FakeConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($FakeConfigPath, 'Remove the Celerium.Fake configuration folder')) {
 
-            if ($AndVariables) {
-                Remove-FakeBaseURI -WhatIf:$WhatIfPreference
-            }
+                try {
+                    Remove-Item -Path $FakeConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.Fake configuration folder could not be removed from [ $FakeConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if (-not $WhatIfPreference) {
+                if ($AndVariables) {
+                    Remove-FakeBaseURI
+                }
 
                 if (-not (Test-Path -Path $FakeConfigPath)) {
                     Write-Output "The Celerium.Fake configuration folder has been removed successfully from [ $FakeConfigPath ]"
