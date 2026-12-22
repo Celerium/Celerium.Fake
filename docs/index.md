@@ -197,6 +197,7 @@ The module is built from the files in this repository with the scripts in the [b
 |Script                             |Description                                                                                                          |
 |-----------------------------------|---------------------------------------------------------------------------------------------------------------------|
 |Install-Prerequisites.ps1          |Installs the latest ModuleBuilder, Pester, PSScriptAnalyzer, Microsoft.PowerShell.PlatyPS, & Microsoft.PowerShell.PSResourceGet|
+|New-Command.ps1                    |Scaffolds a new public or private function with its help & manifest entries                                            |
 |Invoke-ModuleBuild.ps1             |Builds the module into `build/Celerium.Fake/<version>` (the manifest, a single `.psm1` file, & the `Resources` folder) |
 |Invoke-PesterTests.ps1             |Runs the Pester tests against the source or built module                                                             |
 |Invoke-HelpContent.ps1             |Regenerates the GitHub pages documentation in `docs` with Microsoft.PowerShell.PlatyPS (calls Update-HelpContent.ps1)|
@@ -223,9 +224,9 @@ The unit tests mock every Faker API request. The **live tests** make about 8 rea
 
 ### Releases
 
-Celerium.Fake is published to the [PowerShell Gallery](https://www.powershellgallery.com/packages/Celerium.Fake) by the [Release workflow](https://github.com/Celerium/Celerium.Fake/blob/main/.github/workflows/release.yml) when a version tag (such as `v1.0.0`, which must match the manifest version) is pushed or when the workflow is run manually.
+Celerium.Fake is published to the [PowerShell Gallery](https://www.powershellgallery.com/packages/Celerium.Fake) by the [Release workflow](https://github.com/Celerium/Celerium.Fake/blob/main/.github/workflows/release.yml) when a version tag (such as `v1.0.0`, which must match the manifest version) is pushed or when the workflow is run manually. A push to `main` runs the workflow as a dry run.
 
-- The workflow builds & tests the module, publishes the NuGet package with `Publish-PSResource`, & attaches the ZIP archive to the GitHub release for offline installations. The [Changelog workflow](https://github.com/Celerium/Celerium.Fake/blob/main/.github/workflows/changelog.yml) then adds the release notes to [CHANGELOG.md](https://github.com/Celerium/Celerium.Fake/blob/main/CHANGELOG.md)
+- The workflow builds & tests the module, publishes the NuGet package with `Publish-PSResource`, & attaches the ZIP archive to the GitHub release for offline installations. The [ChangeLog workflow](https://github.com/Celerium/Celerium.Fake/blob/main/.github/workflows/changelog.yml) then adds the release notes to [CHANGELOG.md](https://github.com/Celerium/Celerium.Fake/blob/main/CHANGELOG.md)
 - A manual run is a dry run by default, it creates the ZIP archive & the NuGet package & uploads them as workflow artifacts without publishing anything
 - The PowerShell Gallery API key is read from the `PSGALLERY_API_KEY` repository secret (environment variable), it is never written to a file or a log
 
