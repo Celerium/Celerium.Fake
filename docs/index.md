@@ -198,7 +198,7 @@ The module is built from the files in this repository with the scripts in the [b
 |-----------------------------------|---------------------------------------------------------------------------------------------------------------------|
 |Install-Prerequisites.ps1          |Installs the latest ModuleBuilder, Pester, PSScriptAnalyzer, Microsoft.PowerShell.PlatyPS, & Microsoft.PowerShell.PSResourceGet|
 |New-Command.ps1                    |Scaffolds a new public or private function with its help & manifest entries                                            |
-|Invoke-ModuleBuild.ps1             |Builds the module into `build/Celerium.Fake/<version>` (the manifest, a single `.psm1` file, & the `Resources` folder) |
+|Invoke-ModuleBuild.ps1             |Builds the module into `build/Celerium.Fake/<version>` (the manifest, a single `.psm1` file, & the `Resources` folder, not committed)|
 |Invoke-PesterTests.ps1             |Runs the Pester tests against the source or built module                                                             |
 |Invoke-HelpContent.ps1             |Regenerates the GitHub pages documentation in `docs` with Microsoft.PowerShell.PlatyPS (calls Update-HelpContent.ps1)|
 |Update-HelpContent.ps1             |Creates the markdown help, the GitHub pages structure, & the external help                                          |
