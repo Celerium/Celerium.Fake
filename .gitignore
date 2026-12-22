@@ -9,6 +9,9 @@ TestResults.xml
 # Files moved aside by the build scripts (git history keeps the originals)
 build/Archive/
 
+# Built module (build\Invoke-ModuleBuild.ps1 output: build\Celerium.Fake\<version>), it is not committed
+build/Celerium.Fake/
+
 # Release files created by build/Publish-CeleriumModule.ps1
 build/Release/
 *.nupkg
